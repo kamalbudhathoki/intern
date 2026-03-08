@@ -1,0 +1,103 @@
+.pageHeader {
+  background: linear-gradient(135deg, #1F2B6C 0%, #159EEC 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.pageHeader h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.pageHeader p {
+  font-size: 18px;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.aboutContent h2 {
+  color: #1F2B6C;
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+.aboutContent p {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.aboutImage {
+  position: relative;
+}
+
+.imagePlaceholder {
+  background: linear-gradient(135deg, #1F2B6C 0%, #159EEC 100%);
+  border-radius: 10px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.valuesSection {
+  background: #F8F9FA;
+}
+
+.valueIcon {
+  font-size: 50px;
+  color: #159EEC;
+  margin-bottom: 20px;
+}
+
+.missionSection {
+  background: #1F2B6C;
+  color: white;
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.missionCard {
+  background: rgba(255,255,255,0.1);
+  padding: 40px;
+  border-radius: 10px;
+}
+
+.missionCard h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #159EEC;
+}
+
+.missionCard p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .pageHeader h1 {
+    font-size: 32px;
+  }
+  
+  .aboutGrid,
+  .missionGrid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .imagePlaceholder {
+    height: 300px;
+  }
+}

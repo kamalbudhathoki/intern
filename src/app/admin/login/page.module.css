@@ -1,0 +1,132 @@
+.loginContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1F2B6C 0%, #159EEC 100%);
+  padding: 20px;
+}
+
+.loginBox {
+  background: white;
+  padding: 50px;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 450px;
+}
+
+.logoSection {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #1F2B6C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.logoIcon {
+  background: #159EEC;
+  color: white;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.logoSection h2 {
+  color: #666;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.loginForm {
+  margin-bottom: 20px;
+}
+
+.error {
+  background: #f44336;
+  color: white;
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  color: #1F2B6C;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: #159EEC;
+}
+
+.loginBtn {
+  width: 100%;
+  padding: 14px;
+  background: #159EEC;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.loginBtn:hover {
+  background: #1F2B6C;
+}
+
+.loginBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.registerLink {
+  text-align: center;
+  color: #666;
+}
+
+.registerLink a {
+  color: #159EEC;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.registerLink a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .loginBox {
+    padding: 30px;
+  }
+}

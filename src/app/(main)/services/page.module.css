@@ -1,0 +1,63 @@
+.pageHeader {
+  background: linear-gradient(135deg, #1F2B6C 0%, #159EEC 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.pageHeader h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.pageHeader p {
+  font-size: 18px;
+}
+
+.serviceCard {
+  text-align: center;
+}
+
+.serviceIcon {
+  font-size: 60px;
+  color: #159EEC;
+  margin-bottom: 25px;
+}
+
+.serviceCard h3 {
+  color: #1F2B6C;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.serviceCard p {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+.featureList {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0 0;
+  text-align: left;
+}
+
+.featureList li {
+  padding: 8px 0;
+  color: #666;
+  border-bottom: 1px solid #eee;
+}
+
+.featureList li:before {
+  content: "✓ ";
+  color: #159EEC;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+@media (max-width: 768px) {
+  .pageHeader h1 {
+    font-size: 32px;
+  }
+}

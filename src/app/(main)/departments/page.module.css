@@ -1,0 +1,85 @@
+.pageHeader {
+  background: linear-gradient(135deg, #1F2B6C 0%, #159EEC 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.pageHeader h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.pageHeader p {
+  font-size: 18px;
+}
+
+.deptCard {
+  text-align: center;
+}
+
+.deptIcon {
+  color: #159EEC;
+  margin-bottom: 20px;
+}
+
+.deptCard h3 {
+  color: #1F2B6C;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.deptCard p {
+  color: #666;
+  margin-bottom: 15px;
+  line-height: 1.8;
+}
+
+.headDoctor {
+  color: #159EEC !important;
+  font-size: 14px !important;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.servicesList {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0 0;
+  text-align: left;
+}
+
+.servicesList li {
+  padding: 8px 0;
+  color: #666;
+  border-bottom: 1px solid #eee;
+}
+
+.servicesList li:before {
+  content: "• ";
+  color: #159EEC;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  color: #999;
+}
+
+.emptyState svg {
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.emptyState p {
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .pageHeader h1 {
+    font-size: 32px;
+  }
+}
