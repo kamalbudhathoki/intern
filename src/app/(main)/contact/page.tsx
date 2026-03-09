@@ -1,80 +1,89 @@
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaClock } from 'react-icons/fa';
-import styles from './page.module.css';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
 
 export default function Contact() {
   return (
     <>
-      <section className={styles.pageHeader}>
-        <div className="container">
-          <h1>Contact Us</h1>
-          <p>Get in touch with us for any inquiries</p>
+      <section className="bg-gradient-to-r from-primary to-secondary text-white py-20 text-center">
+        <div className="container mx-auto px-5">
+          <h1 className="text-5xl font-bold mb-4">Contact Us</h1>
+          <p className="text-lg">Get in touch with us for any inquiries</p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className={styles.contactGrid}>
-            <div className={styles.contactInfo}>
-              <h2>Get In Touch</h2>
-              <p>We're here to help and answer any question you might have. We look forward to hearing from you.</p>
+      <section className="py-20">
+        <div className="container mx-auto px-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+              <h2 className="text-3xl font-bold text-primary mb-5">Get In Touch</h2>
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                We're here to help and answer any question you might have. We look forward to hearing from you.
+              </p>
               
-              <div className={styles.infoCards}>
-                <div className={styles.infoCard}>
-                  <FaPhone className={styles.infoIcon} />
-                  <h3>Phone</h3>
-                  <p>+1 (234) 567-890</p>
-                  <p>+1 (234) 567-891</p>
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <Card className="bg-gray-50">
+                  <CardContent className="p-6 text-center">
+                    <FaPhone className="text-4xl text-secondary mx-auto mb-4" />
+                    <h3 className="font-semibold text-primary mb-2">Phone</h3>
+                    <p className="text-gray-600 text-sm">+1 (234) 567-890</p>
+                    <p className="text-gray-600 text-sm">+1 (234) 567-891</p>
+                  </CardContent>
+                </Card>
 
-                <div className={styles.infoCard}>
-                  <FaEnvelope className={styles.infoIcon} />
-                  <h3>Email</h3>
-                  <p>info@meddical.com</p>
-                  <p>support@meddical.com</p>
-                </div>
+                <Card className="bg-gray-50">
+                  <CardContent className="p-6 text-center">
+                    <FaEnvelope className="text-4xl text-secondary mx-auto mb-4" />
+                    <h3 className="font-semibold text-primary mb-2">Email</h3>
+                    <p className="text-gray-600 text-sm">info@meddical.com</p>
+                    <p className="text-gray-600 text-sm">support@meddical.com</p>
+                  </CardContent>
+                </Card>
 
-                <div className={styles.infoCard}>
-                  <FaMapMarkerAlt className={styles.infoIcon} />
-                  <h3>Address</h3>
-                  <p>123 Medical Street</p>
-                  <p>Health City, HC 12345</p>
-                </div>
+                <Card className="bg-gray-50">
+                  <CardContent className="p-6 text-center">
+                    <FaMapMarkerAlt className="text-4xl text-secondary mx-auto mb-4" />
+                    <h3 className="font-semibold text-primary mb-2">Address</h3>
+                    <p className="text-gray-600 text-sm">123 Medical Street</p>
+                    <p className="text-gray-600 text-sm">Health City, HC 12345</p>
+                  </CardContent>
+                </Card>
 
-                <div className={styles.infoCard}>
-                  <FaClock className={styles.infoIcon} />
-                  <h3>Working Hours</h3>
-                  <p>Mon - Fri: 8:00 AM - 8:00 PM</p>
-                  <p>Sat - Sun: 9:00 AM - 5:00 PM</p>
-                </div>
+                <Card className="bg-gray-50">
+                  <CardContent className="p-6 text-center">
+                    <FaClock className="text-4xl text-secondary mx-auto mb-4" />
+                    <h3 className="font-semibold text-primary mb-2">Working Hours</h3>
+                    <p className="text-gray-600 text-sm">Mon - Fri: 8:00 AM - 8:00 PM</p>
+                    <p className="text-gray-600 text-sm">Sat - Sun: 9:00 AM - 5:00 PM</p>
+                  </CardContent>
+                </Card>
               </div>
             </div>
 
-            <div className={styles.contactForm}>
-              <h2>Send Us a Message</h2>
-              <form>
-                <div className={styles.formGroup}>
-                  <input type="text" placeholder="Your Name" required />
-                </div>
-                <div className={styles.formGroup}>
-                  <input type="email" placeholder="Your Email" required />
-                </div>
-                <div className={styles.formGroup}>
-                  <input type="text" placeholder="Subject" required />
-                </div>
-                <div className={styles.formGroup}>
-                  <textarea rows={6} placeholder="Your Message" required></textarea>
-                </div>
-                <button type="submit" className="btn">Send Message</button>
-              </form>
-            </div>
+            <Card>
+              <CardContent className="p-8">
+                <h2 className="text-3xl font-bold text-primary mb-6">Send Us a Message</h2>
+                <form className="space-y-5">
+                  <Input type="text" placeholder="Your Name" required />
+                  <Input type="email" placeholder="Your Email" required />
+                  <Input type="text" placeholder="Subject" required />
+                  <Textarea rows={6} placeholder="Your Message" required />
+                  <Button type="submit" className="w-full">Send Message</Button>
+                </form>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      <section className={styles.mapSection}>
-        <div className={styles.mapPlaceholder}>
-          <FaMapMarkerAlt size={60} />
-          <p>Map Location</p>
+      <section className="pb-20">
+        <div className="container mx-auto px-5">
+          <div className="h-96 bg-gradient-to-br from-primary to-secondary rounded-xl flex flex-col items-center justify-center text-white">
+            <FaMapMarkerAlt size={60} className="mb-5" />
+            <p className="text-xl">Map Location</p>
+          </div>
         </div>
       </section>
     </>

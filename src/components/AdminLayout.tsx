@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { FaUserMd, FaHospital, FaCalendarAlt, FaNewspaper, FaCog, FaSignOutAlt } from 'react-icons/fa';
-import styles from './AdminLayout.module.css';
+import { Button } from './ui/button';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -23,40 +23,42 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className={styles.dashboard}>
-      <aside className={styles.sidebar}>
-        <div className={styles.logo}>
-          <span className={styles.logoIcon}>+</span>
+    <div className="flex min-h-screen bg-gray-50">
+      <aside className="w-64 bg-primary text-white py-8 flex flex-col fixed h-screen">
+        <div className="flex items-center justify-center gap-2 text-2xl font-bold mb-10 px-5">
+          <span className="bg-secondary w-9 h-9 flex items-center justify-center rounded-full text-lg">+</span>
           MEDDICAL
         </div>
-        <nav className={styles.nav}>
-          <Link href="/admin/dashboard" className={styles.navItem}>
+        <nav className="flex-1">
+          <Link href="/admin/dashboard" className="flex items-center gap-3 px-8 py-4 hover:bg-white/10 transition">
             <FaCog /> Dashboard
           </Link>
-          <Link href="/admin/doctors" className={styles.navItem}>
+          <Link href="/admin/doctors" className="flex items-center gap-3 px-8 py-4 hover:bg-white/10 transition">
             <FaUserMd /> Doctors
           </Link>
-          <Link href="/admin/departments" className={styles.navItem}>
+          <Link href="/admin/departments" className="flex items-center gap-3 px-8 py-4 hover:bg-white/10 transition">
             <FaHospital /> Departments
           </Link>
-          <Link href="/admin/appointments" className={styles.navItem}>
+          <Link href="/admin/appointments" className="flex items-center gap-3 px-8 py-4 hover:bg-white/10 transition">
             <FaCalendarAlt /> Appointments
           </Link>
-          <Link href="/admin/news" className={styles.navItem}>
+          <Link href="/admin/news" className="flex items-center gap-3 px-8 py-4 hover:bg-white/10 transition">
             <FaNewspaper /> News
           </Link>
-          <Link href="/admin/services" className={styles.navItem}>
+          <Link href="/admin/services" className="flex items-center gap-3 px-8 py-4 hover:bg-white/10 transition">
             <FaCog /> Services
           </Link>
         </nav>
-        <button onClick={handleLogout} className={styles.logoutBtn}>
+        <button onClick={handleLogout} className="flex items-center justify-center gap-3 mx-5 py-4 bg-white/10 rounded-lg hover:bg-white/20 transition">
           <FaSignOutAlt /> Logout
         </button>
       </aside>
 
-      <main className={styles.main}>
-        <header className={styles.header}>
-          <Link href="/" className={styles.viewSite}>View Website</Link>
+      <main className="flex-1 ml-64 p-8">
+        <header className="flex justify-end mb-8">
+          <Button asChild variant="outline">
+            <Link href="/">View Website</Link>
+          </Button>
         </header>
         {children}
       </main>

@@ -3,7 +3,11 @@
 import { useEffect, useState } from 'react';
 import AdminLayout from '@/components/AdminLayout';
 import { FaPlus, FaEdit, FaTrash } from 'react-icons/fa';
-import styles from '../admin.module.css';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
 
 export default function AdminDepartments() {
   const [departments, setDepartments] = useState([]);
@@ -66,78 +70,92 @@ export default function AdminDepartments() {
 
   return (
     <AdminLayout>
-      <div className={styles.pageHeader}>
-        <h1>Manage Departments</h1>
-        <button onClick={() => setShowForm(true)} className={styles.addBtn}>
-          <FaPlus /> Add Department
-        </button>
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-bold text-primary">Manage Departments</h1>
+        <Button onClick={() => setShowForm(true)}>
+          <FaPlus className="mr-2" /> Add Department
+        </Button>
       </div>
 
-      {showForm && (
-        <div className={styles.modal}>
-          <div className={styles.modalContent}>
-            <h2>{editingId ? 'Edit Department' : 'Add New Department'}</h2>
-            <form onSubmit={handleSubmit}>
-              <input
+      <Dialog open={showForm} onOpenChange={setShowForm}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>{editingId ? 'Edit Department' : 'Add New Department'}</DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label>Department Name</Label>
+              <Input
                 type="text"
                 placeholder="Department Name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required
               />
-              <textarea
+            </div>
+            <div className="space-y-2">
+              <Label>Description</Label>
+              <Textarea
                 placeholder="Description"
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 required
                 rows={4}
               />
-              <input
+            </div>
+            <div className="space-y-2">
+              <Label>Head Doctor</Label>
+              <Input
                 type="text"
                 placeholder="Head Doctor"
                 value={formData.headDoctor}
                 onChange={(e) => setFormData({ ...formData, headDoctor: e.target.value })}
               />
-              <input
+            </div>
+            <div className="space-y-2">
+              <Label>Services (comma separated)</Label>
+              <Input
                 type="text"
                 placeholder="Services (comma separated)"
                 value={formData.services}
                 onChange={(e) => setFormData({ ...formData, services: e.target.value })}
               />
-              <div className={styles.modalActions}>
-                <button type="submit" className={styles.submitBtn}>Save</button>
-                <button type="button" onClick={() => { setShowForm(false); setEditingId(null); }} className={styles.cancelBtn}>
-                  Cancel
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+            </div>
+            <div className="flex gap-3">
+              <Button type="submit" className="flex-1">Save</Button>
+              <Button type="button" variant="outline" onClick={() => { setShowForm(false); setEditingId(null); }} className="flex-1">
+                Cancel
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
 
-      <div className={styles.tableContainer}>
-        <table className={styles.table}>
-          <thead>
+      <div className="bg-white rounded-lg shadow overflow-x-auto">
+        <table className="w-full">
+          <thead className="bg-gray-50">
             <tr>
-              <th>Name</th>
-              <th>Description</th>
-              <th>Head Doctor</th>
-              <th>Actions</th>
+              <th className="px-6 py-4 text-left text-primary font-semibold border-b-2">Name</th>
+              <th className="px-6 py-4 text-left text-primary font-semibold border-b-2">Description</th>
+              <th className="px-6 py-4 text-left text-primary font-semibold border-b-2">Head Doctor</th>
+              <th className="px-6 py-4 text-left text-primary font-semibold border-b-2">Actions</th>
             </tr>
           </thead>
           <tbody>
             {departments.map((dept: any) => (
-              <tr key={dept._id}>
-                <td>{dept.name}</td>
-                <td>{dept.description.substring(0, 100)}...</td>
-                <td>{dept.headDoctor || 'N/A'}</td>
-                <td>
-                  <button onClick={() => handleEdit(dept)} className={styles.editBtn}>
-                    <FaEdit />
-                  </button>
-                  <button onClick={() => handleDelete(dept._id)} className={styles.deleteBtn}>
-                    <FaTrash />
-                  </button>
+              <tr key={dept._id} className="hover:bg-gray-50 border-b">
+                <td className="px-6 py-4 text-gray-600">{dept.name}</td>
+                <td className="px-6 py-4 text-gray-600">{dept.description.substring(0, 100)}...</td>
+                <td className="px-6 py-4 text-gray-600">{dept.headDoctor || 'N/A'}</td>
+                <td className="px-6 py-4">
+                  <div className="flex gap-2">
+                    <Button onClick={() => handleEdit(dept)} size="sm" variant="outline">
+                      <FaEdit />
+                    </Button>
+                    <Button onClick={() => handleDelete(dept._id)} size="sm" variant="destructive">
+                      <FaTrash />
+                    </Button>
+                  </div>
                 </td>
               </tr>
             ))}

@@ -1,128 +1,37 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: #333;
-  line-height: 1.6;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.section {
-  padding: 80px 0;
-}
-
-.sectionTitle {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.sectionTitle h2 {
-  font-size: 36px;
-  color: #1F2B6C;
-  margin-bottom: 15px;
-}
-
-.sectionTitle p {
-  color: #666;
-  font-size: 18px;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 30px;
-  background: #159EEC;
-  color: white;
-  border: none;
-  border-radius: 25px;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 500;
-  transition: all 0.3s;
-  text-decoration: none;
-}
-
-.btn:hover {
-  background: #1F2B6C;
-  transform: translateY(-2px);
-}
-
-.btnOutline {
-  background: transparent;
-  border: 2px solid #159EEC;
-  color: #159EEC;
-}
-
-.btnOutline:hover {
-  background: #159EEC;
-  color: white;
-}
-
-.card {
-  background: white;
-  border-radius: 10px;
-  padding: 30px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-  transition: transform 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-}
-
-.grid {
-  display: grid;
-  gap: 30px;
-}
-
-.grid2 {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
-.grid3 {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
-
-.grid4 {
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-}
-
-@media (max-width: 768px) {
-  .section {
-    padding: 50px 0;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
   }
-  
-  .sectionTitle h2 {
-    font-size: 28px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
   }
-  
-  .grid,
-  .grid2,
-  .grid3,
-  .grid4 {
-    grid-template-columns: 1fr;
+  body {
+    @apply bg-background text-foreground;
   }
 }

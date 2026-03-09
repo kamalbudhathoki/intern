@@ -2,7 +2,11 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import styles from '../login/page.module.css';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import Link from 'next/link';
 
 export default function AdminRegister() {
   const router = useRouter();
@@ -39,62 +43,67 @@ export default function AdminRegister() {
   };
 
   return (
-    <div className={styles.loginContainer}>
-      <div className={styles.loginBox}>
-        <div className={styles.logoSection}>
-          <div className={styles.logo}>
-            <span className={styles.logoIcon}>+</span>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-secondary p-5">
+      <Card className="w-full max-w-md">
+        <CardHeader className="text-center">
+          <div className="flex items-center justify-center gap-2 text-3xl font-bold text-primary mb-2">
+            <span className="bg-secondary text-white w-11 h-11 flex items-center justify-center rounded-full text-2xl">+</span>
             MEDDICAL
           </div>
-          <h2>Admin Registration</h2>
-        </div>
+          <CardTitle className="text-xl text-gray-600">Admin Registration</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {error && (
+              <div className="bg-red-500 text-white p-3 rounded-lg text-center text-sm">
+                {error}
+              </div>
+            )}
 
-        <form onSubmit={handleSubmit} className={styles.loginForm}>
-          {error && <div className={styles.error}>{error}</div>}
+            <div className="space-y-2">
+              <Label>Full Name</Label>
+              <Input
+                type="text"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                required
+                placeholder="Enter your name"
+              />
+            </div>
 
-          <div className={styles.formGroup}>
-            <label>Full Name</label>
-            <input
-              type="text"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              required
-              placeholder="Enter your name"
-            />
+            <div className="space-y-2">
+              <Label>Email</Label>
+              <Input
+                type="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                required
+                placeholder="admin@meddical.com"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>Password</Label>
+              <Input
+                type="password"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                required
+                placeholder="Create a password"
+                minLength={6}
+              />
+            </div>
+
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? 'Creating Account...' : 'Register'}
+            </Button>
+          </form>
+
+          <div className="text-center mt-5 text-gray-600">
+            <p>Already have an account? <Link href="/admin/login" className="text-secondary font-medium hover:underline">Login here</Link></p>
           </div>
-
-          <div className={styles.formGroup}>
-            <label>Email</label>
-            <input
-              type="email"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              required
-              placeholder="admin@meddical.com"
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label>Password</label>
-            <input
-              type="password"
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              required
-              placeholder="Create a password"
-              minLength={6}
-            />
-          </div>
-
-          <button type="submit" className={styles.loginBtn} disabled={loading}>
-            {loading ? 'Creating Account...' : 'Register'}
-          </button>
-        </form>
-
-        <div className={styles.registerLink}>
-          <p>Already have an account? <a href="/admin/login">Login here</a></p>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
